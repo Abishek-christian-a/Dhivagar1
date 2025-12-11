@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BizMarg Webinar Highlights</title>
+
+  <style>
+    /* --- Reset and Base Styling --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    :root {
+      --primary: #64ffda;
+      --accent: #7c3aed;
+      --dark-bg: #0a192f;
+      --text-light: #ccd6f6;
+      --white: #ffffff;
+    }
+
+    body {
+      background-color: var(--dark-bg);
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* --- Navbar Styling --- */
+    .navbar-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 60px;
+      background: rgba(10, 25, 47, 0.8);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      border-bottom: 1px solid rgba(100, 255, 218, 0.2);
+    }
+
+    .navbar-header .logo-container img {
+      width: 160px;
+      height: auto;
+      filter: drop-shadow(0 5px 8px rgba(100, 255, 218, 0.3));
+      transition: transform 0.3s ease;
+    }
+
+    .navbar-header .logo-container img:hover {
+      transform: scale(1.05);
+    }
+
+    .navbar-menu {
+      display: flex;
+      align-items: center;
+      gap: 35px;
+    }
+
+    .navbar-menu a {
+      text-decoration: none;
+      color: var(--text-light);
+      font-weight: 600;
+      font-size: 1.05rem;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .navbar-menu a::after {
+      content: "";
+      position: absolute;
+      width: 0%;
+      height: 3px;
+      bottom: -6px;
+      left: 0;
+      background: var(--primary);
+      transition: width 0.3s ease;
+      border-radius: 3px;
+    }
+
+    .navbar-menu a:hover {
+      color: var(--primary);
+    }
+
+    .navbar-menu a:hover::after {
+      width: 100%;
+    }
+
+    .cta-button.register-now {
+      background: linear-gradient(135deg, #64ffda, #1de9b6);
+      color: #0a192f;
+      padding: 10px 28px;
+      border-radius: 50px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(100, 255, 218, 0.25);
+      transition: all 0.3s ease;
+    }
+
+    .cta-button.register-now:hover {
+      background: linear-gradient(135deg, #7c3aed, #64ffda);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(124, 58, 237, 0.35);
+      color: white;
+    }
+
+    /* --- Responsive Navbar --- */
+    @media (max-width: 900px) {
+      .navbar-header {
+        flex-direction: column;
+        padding: 15px 30px;
+      }
+
+      .navbar-menu {
+        margin-top: 15px;
+        gap: 25px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar-menu {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .cta-button.register-now {
+        margin-top: 15px;
+        font-size: 0.95rem;
+      }
+
+      .navbar-header .logo-container img {
+        width: 140px;
+      }
+    }
+
+    /* --- Header Section --- */
+    header.main-header {
+      text-align: center;
+      margin: 60px 20px 40px;
+    }
+
+    header.main-header h1 {
+      color: var(--primary);
+      font-size: 2.8rem;
+      font-weight: 700;
+      text-shadow: 0 0 15px rgba(100, 255, 218, 0.25);
+    }
+
+    /* --- Video Sections --- */
+    .video-section {
+      position: relative;
+      width: 90%;
+      max-width: 1000px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #000;
+      box-shadow: 0 0 30px rgba(100, 255, 218, 0.15);
+      margin-bottom: 60px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .video-section:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 45px rgba(100, 255, 218, 0.35);
+    }
+
+    .video-section video {
+      width: 100%;
+      height: 70vh;
+      object-fit: contain;
+      background-color: #000;
+      border-radius: 20px;
+    }
+
+    .caption {
+      position: absolute;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      background: rgba(10, 25, 47, 0.7);
+      padding: 12px 25px;
+      border-radius: 12px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 0 20px rgba(100, 255, 218, 0.25);
+      max-width: 90%;
+    }
+
+    .caption h2 {
+      color: var(--primary);
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .caption p {
+      color: var(--text-light);
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+    }
+
+    @media (max-width: 768px) {
+      .video-section video {
+        height: 50vh;
+      }
+    }
+    /* RESET */
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+/* FOOTER BASE */
+.bizmarg-footer {
+  background: linear-gradient(135deg, #0a1f44, #0f3057);
+  color: #ffffff;
+  padding: 50px 0 25px;
+  font-family: Arial, sans-serif;
+}
+
+/* CONTAINER */
+.footer-container {
+  width: 90%;
+  max-width: 1300px;
+  margin: auto;
+}
+
+/* LOGO */
+.logo-section {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.logo-text {
+  font-size: 34px;
+  font-weight: bold;
+  color: #5dade2;
+  letter-spacing: 1px;
+}
+
+.tagline {
+  font-size: 14px;
+  opacity: 0.8;
+  margin-top: 4px;
+}
+
+/* MAIN AREA */
+.main-footer-content {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.address-column {
+  max-width: 380px;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.address-title {
+  font-weight: bold;
+  color: #89c4f4;
+}
+
+/* NAV */
+.footer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.3s ease;
+}
+
+.footer-nav a:hover {
+  color: #89c4f4;
+  transform: translateX(5px);
+}
+
+/* SOCIAL */
+.social-icons {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.social-link {
+  background: rgba(255,255,255,0.15);
+  padding: 9px;
+  border-radius: 50%;
+  transition: 0.3s;
+  display: inline-flex;
+}
+
+.social-link:hover {
+  background: #89c4f4;
+  transform: translateY(-4px);
+}
+
+.social-icon-img {
+  width: 18px;
+  height: 18px;
+}
+
+/* SEPARATOR */
+.separator-line {
+  border: none;
+  height: 1px;
+  margin: 35px 0;
+  background: rgba(255,255,255,0.2);
+}
+
+/* LEGAL */
+.legal-section {
+  font-size: 12.5px;
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+/* POLICY */
+.policy-links {
+  text-align: center;
+  margin: 15px 0;
+}
+
+.policy-links a {
+  color: #cfd8ff;
+  text-decoration: none;
+  font-size: 13px;
+  margin: 0 15px;
+}
+
+.policy-links a:hover {
+  text-decoration: underline;
+}
+
+/* COPYRIGHT */
+.copyright-section {
+  text-align: center;
+  font-size: 12px;
+  opacity: 0.8;
+  margin-top: 15px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .main-footer-content {
+    flex-direction: column;
+  }
+
+  .social-icons {
+    justify-content: flex-start;
+  }
+
+  .logo-text {
+    font-size: 26px;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <header class="navbar-header">
+    <div class="logo-container">
+      <img src="image copy.png" alt="BizMarg Logo">
+    </div>
+
+    <nav class="navbar-menu">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="TESTIOMALVIDEO.html">Testimonials</a>
+      <a href="Achievement.html">Achievement</a>
+    </nav>
+
+    <a href="client-form.html" class="cta-button register-now">Register Now</a>
+  </header>
+
+  <!-- Page Header -->
+  <header class="main-header">
+    <h1>BizMarg Webinar Highlights</h1>
+  </header>
+
+  <!-- Videos -->
+  <section class="video-section">
+    <video autoplay muted loop controls>
+      <source src="videoplayback.mp4" type="video/mp4">
+    </video>
+    <div class="caption">
+      <h2>Empowering Businesses with Innovation</h2>
+      <p>Highlights from our latest BizMarg Webinar</p>
+    </div>
+  </section>
+
+  <section class="video-section">
+    <video autoplay muted loop controls>
+      <source src="videoplayback (1).mp4" type="video/mp4">
+    </video>
+    <div class="caption">
+      <h2>Driving Growth Through Digital Transformation</h2>
+      <p>How BizMarg helps brands scale efficiently</p>
+    </div>
+  </section>
+
+  <section class="video-section">
+    <video autoplay muted loop controls>
+      <source src="videoplayback (2).mp4" type="video/mp4">
+    </video>
+    <div class="caption">
+      <h2>Client Success Stories</h2>
+      <p>Real experiences from our trusted partners</p>
+    </div>
+  </section>
+  <footer class="bizmarg-footer">
+  <div class="footer-container">
+
+    <div class="logo-section">
+      <h1 class="logo-text">BizMarg</h1>
+      <p class="tagline">The Growth Path for MSMEs & Startups.</p>
+    </div>
+
+    <div class="main-footer-content">
+
+      <div class="address-column">
+        <p class="address-title">Address:</p>
+        <p>63B, 1st Floor, Janakpuri 1st Street, Velachery, Chennai-600042</p>
+        <br>
+        <p>Cosmos Gardens, Plot No. 26, Near Cafe Peter, Baner, Pune-411045</p>
+      </div>
+
+      <nav class="footer-nav">
+        <a href="#">Home</a>
+        <a href="#">Services</a>
+        <a href="#">About Us</a>
+        <a href="#">FAQ's</a>
+        <a href="#">Contact Us</a>
+      </nav>
+
+      <div class="social-icons">
+        <a href="https://www.facebook.com/p/BizMarg-Consulting-Services-Pvt-Ltd-61578658029489/" class="social-link">
+          <img src="facebook.png" class="social-icon-img">
+        </a>
+        <a href="https://www.linkedin.com/company/bizmarg-consulting-services-private-limited/posts/" class="social-link">
+          <img src="social.png" class="social-icon-img">
+        </a>
+        <a href="https://x.com/Bizmargservices" class="social-link">
+          <img src="hastag.png" class="social-icon-img">
+        </a>
+        <a href="https://www.instagram.com/bizmargofficial?igsh=dWhqM2JyZGF6eTg0" class="social-link">
+          <img src="instagram.png" class="social-icon-img">
+        </a>
+      </div>
+
+    </div>
+
+    <hr class="separator-line">
+
+    <div class="legal-section">
+      <p class="address-title">Disclaimer:</p>
+      <p>BizMarg Consulting Services Private Limited is a business consultancy firm that offers guidance, advisory, and consultation services only. Please note that we do not offer any form of financial, legal, or regulatory guarantees.</p>
+
+      <p class="address-title">Note:</p>
+      <p>Payments for services are accepted only in the name of BizMarg Consulting Services Private Limited. The payment must be made exclusively to our official Current Account via NEFT, IMPS, RTGS, or through approved digital payment gateways such as Cashfree and Razorpay. We do not accept any payments made to personal accounts or under any other name. Clients are advised to verify the account details before initiating any transactions. BizMarg is not responsible for any loss arising from payments made outside these authorized channels..</p>
+    </div>
+
+    <hr class="separator-line">
+
+    <div class="policy-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms & Conditions</a>
+      <a href="#">Refund Policy</a>
+    </div>
+
+    <div class="copyright-section">
+      <p>© 2025 Bizmarg. All rights reserved</p>
+      <p>Powered by</p>
+    </div>
+
+  </div>
+</footer>
+</body>
+</html>
+
+        
+
+
+
+
+

@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services Grid</title>
+
+<style>
+/* ===== BACKGROUND ===== */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #02152d, #052b4f);
+  color: white;
+}
+
+/* ===== CONTAINER ===== */
+.services-section {
+  max-width: 1300px;
+  margin: auto;
+  padding: 60px 20px;
+}
+
+/* ===== GRID ===== */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+}
+
+/* ===== CARD ===== */
+.service-card {
+  background: #2c5b86;
+  border-radius: 14px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  transition: 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.45);
+}
+
+/* ===== ICON ===== */
+.card-icon {
+  width: 72px;
+  height: 72px;
+  background: white;
+  border-radius: 12px;
+  padding: 10px;
+  margin-bottom: 15px;
+}
+
+.card-icon img {
+  width: 100%;
+}
+
+/* ===== TEXT ===== */
+.service-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.service-desc {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #e8f3ff;
+}
+
+/* ===== BUTTON ===== */
+.card-btn {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 17px;
+  background: #55efc4;
+  color: #032431;
+  font-weight: 600;
+  border-radius: 20px;
+  text-decoration: none;
+  width: fit-content;
+  transition: 0.3s;
+}
+
+.card-btn:hover {
+  background: #38d6aa;
+}
+
+/* ===== DECOR SHAPES ===== */
+.service-card::after {
+  content: "";
+  position: absolute;
+  right: -30px;
+  bottom: -30px;
+  width: 100px;
+  height: 100px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 50%;
+}
+/* ===== GLASS NAVBAR ===== */
+.navbar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 60px;
+  background: rgba(5, 24, 59, 0.55); /* glass royal blue */
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 215, 0, 0.45);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.55);
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+/* ===== LOGO ===== */
+.logo-container img {
+  height: 48px;
+  filter: drop-shadow(0 3px 10px rgba(0,0,0,0.6));
+}
+
+/* ===== NAV MENU ===== */
+.navbar-menu {
+  display: flex;
+  gap: 40px;
+}
+
+/* LINKS */
+.navbar-menu a {
+  color: #eaf0ff;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 5px;
+  transition: all 0.3s ease;
+}
+
+/* GOLD HOVER LINE */
+.navbar-menu a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #ffd700, #f1c40f);
+  border-radius: 10px;
+  transform: translateX(-50%);
+  transition: 0.3s ease;
+}
+
+.navbar-menu a:hover::after {
+  width: 100%;
+}
+
+.navbar-menu a:hover {
+  color: #ffd700;
+}
+
+/* ACTIVE LINK */
+.navbar-menu a.active {
+  color: #ffd700;
+}
+
+.navbar-menu a.active::after {
+  width: 100%;
+}
+
+/* ===== REGISTER BUTTON (GLASS GOLD) ===== */
+.register-now {
+  padding: 10px 24px;
+  border-radius: 40px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #091b3f;
+  text-decoration: none;
+  background: linear-gradient(135deg, #ffd700, #f5b700);
+  box-shadow: 0 6px 20px rgba(255,215,0,0.45);
+  transition: 0.3s ease;
+}
+
+.register-now:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 10px 30px rgba(255,215,0,0.7);
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+  .navbar-header {
+    flex-direction: column;
+    padding: 15px;
+  }
+
+  .navbar-menu {
+    gap: 20px;
+  }
+}
+/* ===== SERVICE CARD GLASS STYLE ===== */
+.service-card {
+  background: rgba(10, 30, 75, 0.55); /* glass royal blue */
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 
+      0 12px 35px rgba(0,0,0,0.6),
+      0 0 25px rgba(255,215,0,0.25);
+  border: 1px solid rgba(255,215,0,0.35);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 280px;
+  position: relative;
+  transition: all 0.4s ease;
+  overflow: hidden;
+}
+
+/* GOLD BORDER GLOW */
+.service-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: linear-gradient(135deg, transparent, rgba(255,215,0,0.6), transparent);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* HOVER FLOAT */
+.service-card:hover {
+  transform: translateY(-12px) scale(1.03);
+  box-shadow: 
+    0 25px 60px rgba(0,0,0,0.75),
+    0 0 45px rgba(255,215,0,0.6);
+}
+
+/* ICON */
+.card-icon img {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #ffd700, #f5b700);
+  padding: 12px;
+  border-radius: 14px;
+  margin-bottom: 15px;
+  box-shadow: 0 8px 18px rgba(255,215,0,0.5);
+}
+
+/* TITLE */
+.service-title {
+  font-size: 20px;
+  font-weight: bold;
+  color: #ffd700;
+  margin-bottom: 8px;
+  letter-spacing: 0.4px;
+}
+
+/* DESCRIPTION */
+.service-desc {
+  font-size: 15px;
+  color: #e5ecff;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+/* BUTTON FIX */
+.service-card .register-now {
+  align-self: flex-start;
+  background: linear-gradient(135deg, #ffd700, #f5b700);
+  color: #091b3f;
+  border-radius: 30px;
+  padding: 10px 22px;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(255,215,0,0.45);
+  transition: all 0.3s ease;
+}
+
+/* BUTTON HOVER */
+.service-card .register-now:hover {
+  transform: scale(1.07);
+  box-shadow: 0 12px 30px rgba(255,215,0,0.7);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .service-card {
+    padding: 22px;
+  }
+}
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* ===== BODY BACKGROUND ===== */
+body {
+  background: linear-gradient(135deg, #020f2f, #041939);
+  color: white;
+}
+
+/* ===== CONSULTING SECTION ===== */
+.consulting-section {
+  padding: 70px 7%;
+  text-align: center;
+  background: linear-gradient(180deg, #021436, #041b4d);
+}
+
+/* ===== TITLES ===== */
+.section-title {
+  font-size: 36px;
+  font-weight: 800;
+  color: #ffd700; /* GOLD */
+}
+
+.section-desc {
+  max-width: 750px;
+  margin: 14px auto 45px;
+  font-size: 17px;
+  color: #d8e6ff;
+}
+
+/* ===== GRID ===== */
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+/* ===== CARD ===== */
+.service-card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,215,0,0.7);
+  border-radius: 18px;
+  padding: 34px 30px;
+  text-align: left;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.5);
+  transition: 0.35s;
+}
+
+.service-card:hover {
+  transform: translateY(-10px) scale(1.01);
+  box-shadow: 0 15px 40px rgba(255,215,0,0.3);
+}
+
+/* ===== ICON ===== */
+.icon-circle {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffd700, #ffb700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.icon-circle img {
+  width: 36px;
+}
+
+/* ===== TITLE ===== */
+.service-card h3 {
+  margin-bottom: 10px;
+  font-size: 18px;
+  color: #ffd700;
+}
+
+/* ===== DESC ===== */
+.service-card p {
+  font-size: 14.5px;
+  color: #e8f1ff;
+  line-height: 1.7;
+}
+
+/* ===== BUTTON ===== */
+.service-card a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 9px 22px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #08172f;
+  background: linear-gradient(135deg, #ffd700, #ffb700);
+  border-radius: 30px;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.service-card a:hover {
+  transform: translateY(-2px);
+  background: #ffcc00;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:950px){
+  .service-grid { grid-template-columns: repeat(2,1fr); }
+}
+
+@media(max-width:600px){
+  .service-grid { grid-template-columns: 1fr; }
+  .service-card { text-align: center; }
+  .service-card a { justify-content: center; }
+}
+/* ====== FOOTER BASE ====== */
+.bizmarg-footer {
+  background: #0a1f44; /* dark royal blue */
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  padding: 50px 20px 20px;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ====== LOGO SECTION ====== */
+.logo-section {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.logo-text {
+  font-size: 36px;
+  font-weight: bold;
+  margin: 0;
+  color: #ffd700; /* gold */
+}
+
+.tagline {
+  font-size: 14px;
+  color: #dddddd;
+}
+
+/* ====== MAIN CONTENT ====== */
+.main-footer-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+/* ====== ADDRESS BLOCK ====== */
+.address-column {
+  flex: 1;
+  min-width: 240px;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.address-title {
+  color: #ffd700;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+/* ====== NAVIGATION LINKS ====== */
+.footer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-nav a {
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 14px;
+  transition: 0.3s ease;
+}
+
+.footer-nav a:hover {
+  color: #ffd700;
+  transform: translateX(5px);
+}
+
+/* ====== SOCIAL ICONS ====== */
+.social-icons {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.social-link {
+  display: inline-block;
+  transition: 0.3s;
+}
+
+.social-link:hover {
+  transform: scale(1.15);
+}
+
+.social-icon-img {
+  width: 35px;
+  height: 35px;
+  border-radius: 6px;
+  background: #ffffff;
+  padding: 4px;
+}
+
+/* ====== DIVIDER LINE ====== */
+.separator-line {
+  border: none;
+  height: 1px;
+  background: #2e4c7f;
+  margin: 25px 0;
+}
+
+/* ====== LEGAL SECTION ====== */
+.legal-section {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #dddddd;
+}
+
+/* ====== POLICY LINKS ====== */
+.policy-links {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.policy-links a {
+  color: #ffffff;
+  font-size: 13px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.policy-links a:hover {
+  color: #ffd700;
+}
+
+/* ====== COPYRIGHT SECTION ====== */
+.copyright-section {
+  text-align: center;
+  font-size: 13px;
+  color: #cccccc;
+  margin-top: 10px;
+}
+
+
+/* ====== RESPONSIVE DESIGN ====== */
+@media (max-width: 768px) {
+  .main-footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-nav {
+    align-items: center;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+
+  .policy-links {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+   <header class="navbar-header">
+        <div class="logo-container">
+            <img src="image copy.png" alt="The Times of India Logo" class="times-logo">
+        </div>
+
+        <nav class="navbar-menu">
+            <a href="index.html">Home</a>
+            <a href="services.html">Services</a>
+            <a href="TESTIOMALVIDEO.html">Testimonial Video's</a>
+            <a href="Achievement.html">Achievement</a>
+        
+        </nav>
+         
+        <a href="client-form.html" class="cta-button register-now">Register Now</a>
+    </header>
+
+<section class="services-section">
+<div class="services-grid">
+
+<!-- CARD 1 -->
+<div class="service-card">
+  <div>
+    <div class="card-icon">
+      <img src="business.png">
+    </div>
+    <div class="service-title">Pitch Deck Creation</div>
+    <div class="service-desc">
+    We design visually compelling pitch decks to showcase your startup’s story
+    and grab investor attention.
+    </div>
+  </div>
+ <a href="client-form.html" class="cta-button register-now">Register Now</a>
+</div>
+
+<!-- CARD 2 -->
+<div class="service-card=">
+  <div>
+    <div class="card-icon">
+      <img src="building.png">
+    </div>
+    <div class="service-title">Company Registration</div>
+    <div class="service-desc">
+    From entity setup to approvals and filings, we ensure smooth business registration.
+    </div>
+  </div>
+  <a href="client-form.html" class="cta-button register-now">Register Now</a>
+</div>
+
+<!-- CARD 3 -->
+<div class="service-card">
+  <div>
+    <div class="card-icon">
+      <img src="services.png">
+    </div>
+    <div class="service-title">Funding Assistance</div>
+    <div class="service-desc">
+    Connect with investors, apply for grants, and get expert funding guidance.
+    </div>
+  </div>
+  <a href="client-form.html" class="cta-button register-now">Register Now</a>
+</div>
+
+<!-- CARD 4 -->
+<div class="service-card">
+  <div>
+    <div class="card-icon">
+      <img src="certificate (1).png">
+    </div>
+    <div class="service-title">Business Certifications</div>
+    <div class="service-desc">
+    MSME, GST, ISO & more — we handle documentation and compliance for you.
+    </div>
+  </div>
+ <a href="client-form.html" class="cta-button register-now">Register Now</a>
+</div>
+
+<!-- CARD 5 -->
+<div class="service-card">
+  <div>
+    <div class="card-icon">
+      <img src="strategy-development.png">
+    </div>
+    <div class="service-title">Marketing Strategy</div>
+    <div class="service-desc">
+    Build inbound, outbound and digital growth strategies that convert.
+    </div>
+  </div>
+  <a href="client-form.html" class="cta-button register-now">Register Now</a>
+</div>
+
+<!-- CARD 6 -->
+<div class="service-card">
+  <div>
+    <div class="card-icon">
+      <img src="content-strategy (1).png">
+    </div>
+    <div class="service-title">Digital Marketing</div>
+    <div class="service-desc">
+    SEO, paid marketing, social media & traffic optimization services.
+    </div>
+  </div>
+ <a href="client-form.html" class="cta-button register-now">Register Now</a>
+</div>
+
+<!-- CARD 7 -->
+<div class="service-card">
+  <div>
+    <div class="card-icon">
+      <img src="services (1).png">
+    </div>
+    <div class="service-title">Legal Support</div>
+    <div class="service-desc">
+    Trademark, contracts and compliance simplified for startups.
+    </div>
+  </div>
+ <a href="client-form.html" class="cta-button register-now">Register Now</a>
+</div>
+
+<!-- CARD 8 -->
+<div class="service-card">
+  <div>
+    <div class="card-icon">
+      <img src="commerce.png">
+    </div>
+    <div class="service-title">Sales Enablement</div>
+    <div class="service-desc">
+    CRM, funnel setup and revenue optimization systems.
+    </div>
+  </div>
+  <a href="client-form.html" class="cta-button register-now">Register Now</a>
+</div>
+
+</div>
+</section>
+ <section class="consulting-section">
+
+    <h1 class="section-title">Consulting Services</h1>
+    <p class="section-desc">
+        At BizMarg, we offer practical, business-friendly consulting solutions designed to help startups and MSMEs grow smarter and faster.
+    </p>
+
+    <div class="service-grid">
+
+        <div class="service-card">
+            <div class="icon-circle"><img src="consultant (1).png"></div>
+            <h3>Management Consulting</h3>
+            <p>Optimize your operations, improve efficiency, and plan scalable growth strategies with expert business guidance.</p>
+             <a href="client-form.html" class="cta-button register-now">Register Now</a>
+        </div>
+
+        <div class="service-card">
+            <div class="icon-circle"><img src="legal.png"></div>
+            <h3>Legal Consulting</h3>
+            <p>Simplify legal processes—from registrations and trademarks to contracts and compliance with startup-friendly advice.</p>
+             <a href="client-form.html" class="cta-button register-now">Register Now</a>
+        </div>
+
+        <div class="service-card">
+            <div class="icon-circle"><img src="consulting (1).png"></div>
+            <h3>Financial Consulting</h3>
+            <p>Plan your finances better with services like business valuation, fundraising support, budgeting, and risk management.</p>
+            <a href="client-form.html" class="cta-button register-now">Register Now</a>
+        </div>
+
+        <div class="service-card">
+            <div class="icon-circle"><img src="manager.png"></div>
+            <h3>Marketing Consulting</h3>
+            <p>Build strong brands and strategies that connect with your audience and turn visibility into business growth.</p>
+             <a href="client-form.html" class="cta-button register-now">Register Now</a>
+        </div>
+
+        <div class="service-card">
+            <div class="icon-circle"><img src="tax.png"></div>
+            <h3>Tax Advisory Consulting</h3>
+            <p>Stay compliant and tax-efficient with expert support covering GST, income tax, corporate tax, and planning.</p>
+             <a href="client-form.html" class="cta-button register-now">Register Now</a>
+        </div>
+
+        <div class="service-card">
+            <div class="icon-circle"><img src="resource-allocation.png"></div>
+            <h3>Human Resource Consulting</h3>
+            <p>Recruitment, payroll, and employee systems designed to build productive teams and strong organizations.</p>
+             <a href="client-form.html" class="cta-button register-now">Register Now</a>
+        </div>
+
+    </div>
+       <footer class="bizmarg-footer">
+  <div class="footer-container">
+
+    <div class="logo-section">
+      <h1 class="logo-text">BizMarg</h1>
+      <p class="tagline">The Growth Path for MSMEs & Startups.</p>
+    </div>
+
+    <div class="main-footer-content">
+
+      <div class="address-column">
+        <p class="address-title">Address:</p>
+        <p>63B, 1st Floor, Janakpuri 1st Street, Velachery, Chennai-600042</p>
+        <br>
+        <p>Cosmos Gardens, Plot No. 26, Near Cafe Peter, Baner, Pune-411045</p>
+      </div>
+
+      <nav class="footer-nav">
+        <a href="#">Home</a>
+        <a href="#">Services</a>
+        <a href="#">About Us</a>
+        <a href="#">FAQ's</a>
+        <a href="#">Contact Us</a>
+      </nav>
+
+      <div class="social-icons">
+        <a href="https://www.facebook.com/p/BizMarg-Consulting-Services-Pvt-Ltd-61578658029489/" class="social-link">
+          <img src="facebook.png" class="social-icon-img">
+        </a>
+        <a href="https://www.linkedin.com/company/bizmarg-consulting-services-private-limited/posts/" class="social-link">
+          <img src="social.png" class="social-icon-img">
+        </a>
+        <a href="https://x.com/Bizmargservices" class="social-link">
+          <img src="hastag.png" class="social-icon-img">
+        </a>
+        <a href="https://www.instagram.com/bizmargofficial?igsh=dWhqM2JyZGF6eTg0" class="social-link">
+          <img src="instagram.png" class="social-icon-img">
+        </a>
+      </div>
+
+    </div>
+
+    <hr class="separator-line">
+
+    <div class="legal-section">
+      <p class="address-title">Disclaimer:</p>
+      <p>BizMarg Consulting Services Private Limited is a business consultancy firm that offers guidance, advisory, and consultation services only. Please note that we do not offer any form of financial, legal, or regulatory guarantees.</p>
+
+      <p class="address-title">Note:</p>
+      <p>Payments for services are accepted only in the name of BizMarg Consulting Services Private Limited. The payment must be made exclusively to our official Current Account via NEFT, IMPS, RTGS, or through approved digital payment gateways such as Cashfree and Razorpay. We do not accept any payments made to personal accounts or under any other name. Clients are advised to verify the account details before initiating any transactions. BizMarg is not responsible for any loss arising from payments made outside these authorized channels..</p>
+    </div>
+
+    <hr class="separator-line">
+
+    <div class="policy-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms & Conditions</a>
+      <a href="#">Refund Policy</a>
+    </div>
+
+    <div class="copyright-section">
+      <p>© 2025 Bizmarg. All rights reserved</p>
+      <p>Powered by</p>
+    </div>
+
+  </div>
+</footer>
+</section>
+</body>
+</html>

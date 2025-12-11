@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Client Registration Form</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      background-attachment: fixed;
+      color: #fff;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 34px;
+      margin-top: 140px;
+      text-shadow: 0 0 10px rgba(255,255,255,0.5);
+    }
+
+    .navbar {
+      width: 100%;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      padding: 15px 0;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      width: 90%;
+      max-width: 1300px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo img { height: 55px; }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 35px;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+    }
+
+    form {
+      width: 400px;
+      margin: 20px auto;
+      background: rgba(255,255,255,0.18);
+      padding: 35px;
+      border-radius: 20px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 10px 35px rgba(0,0,0,0.25);
+    }
+
+    label { display: block; margin-top: 12px; }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.25);
+      border: none;
+      font-size: 16px;
+      color: white;
+    }
+
+    button {
+      margin-top: 22px;
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #6daedb, #0f2e4e);
+      border: none;
+      border-radius: 12px;
+      font-size: 18px;
+      cursor: pointer;
+      color: white;
+    }
+
+    #successModal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      align-items: center;
+      justify-content: center;
+    }
+
+    #successModal .box {
+      background: rgba(255,255,255,0.25);
+      padding: 35px;
+      border-radius: 18px;
+      text-align: center;
+      width: 350px;
+      position: relative;
+    }
+
+    #modalClose {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      cursor: pointer;
+      font-size: 24px;
+      color: white;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+    }
+
+    .remove-space {
+      display: none;
+    }
+
+    .bizmarg-footer {
+      background: linear-gradient(135deg, #0a1f44, #0f3057);
+      color: #ffffff;
+      padding: 60px 0 20px;
+    }
+
+    .footer-container {
+      width: 90%;
+      max-width: 1300px;
+      margin: auto;
+    }
+
+    .logo-section {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .logo-text {
+      font-size: 36px;
+      font-weight: bold;
+      color: #5dade2;
+    }
+
+    .tagline {
+      font-size: 15px;
+      opacity: 0.8;
+    }
+
+    .main-footer-content {
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .address-column {
+      max-width: 400px;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .address-title {
+      font-weight: bold;
+      color: #89c4f4;
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-nav a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .footer-nav a:hover {
+      color: #89c4f4;
+      transform: translateX(5px);
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    .social-link {
+      display: inline-block;
+      background: rgba(255,255,255,0.1);
+      padding: 10px;
+      border-radius: 50%;
+    }
+
+    .social-link:hover {
+      background: #89c4f4;
+      transform: translateY(-5px);
+    }
+
+    .social-icon-img {
+      width: 20px;
+      height: 20px;
+    }
+
+    .separator-line {
+      margin: 35px 0;
+      height: 1px;
+      background: rgba(255,255,255,0.15);
+      border: none;
+    }
+
+    .legal-section {
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .policy-links {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .policy-links a {
+      color: #cfd8ff;
+      margin: 0 15px;
+      text-decoration: none;
+    }
+
+    .copyright-section {
+      margin-top: 25px;
+      text-align: center;
+      font-size: 13px;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 768px) {
+      .main-footer-content {
+        flex-direction: column;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="logo">
+      <img src="image copy.png">
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Services.html">Services</a></li>
+      <li><a href="TESTIOMALVIDEO.html">Testimonials</a></li>
+      <li><a href="Achievement.html">Achievements</a></li>
+    </ul>
+  </div>
+</nav>
+
+<h2>Client Registration</h2>
+
+<form id="clientForm" action="https://formspree.io/f/mldygonr" method="POST">
+  <label>Name</label>
+  <input type="text" name="name" required>
+
+  <label>Email</label>
+  <input type="email" name="email" required>
+
+  <label>City</label>
+  <input type="text" name="city" required>
+
+  <label>Phone</label>
+  <input type="tel" name="phone" required>
+
+  <label>Message</label>
+  <textarea name="message" required></textarea>
+
+  <button type="submit">Submit</button>
+</form>
+
+<div id="successModal">
+  <div class="box">
+    <span id="modalClose">&times;</span>
+    <i class="fas fa-check-circle" style="font-size:55px;color:#9bfae4;"></i>
+    <h3>Submitted Successfully!</h3>
+    <p>Your details have been recorded.</p>
+    <button id="closeBtn">Close</button>
+  </div>
+</div>
+
+<script>
+const form = document.getElementById("clientForm");
+const modal = document.getElementById("successModal");
+const closeX = document.getElementById("modalClose");
+const closeBtn = document.getElementById("closeBtn");
+
+closeX.onclick = closeBtn.onclick = () => modal.style.display = "none";
+
+form.addEventListener("submit", async function(e) {
+  e.preventDefault();
+  const data = new FormData(form);
+
+  try {
+    let response = await fetch("https://formspree.io/f/mldygonr", {
+      method: "POST",
+      body: data,
+      headers: { "Accept": "application/json" }
+    });
+
+    if (response.ok) {
+      form.reset();
+      modal.style.display = "flex";
+    } else {
+      alert("Submission failed. Try again.");
+    }
+  } catch (error) {
+    alert("Error: " + error.message);
+  }
+});
+</script>
+
+<footer class="bizmarg-footer">
+  <div class="footer-container">
+
+    <div class="logo-section">
+      <h1 class="logo-text">BizMarg</h1>
+      <p class="tagline">The Growth Path for MSMEs & Startups.</p>
+    </div>
+
+    <div class="main-footer-content">
+
+      <div class="address-column">
+        <p class="address-title">Address:</p>
+        <p>63B, 1st Floor, Janakpuri 1st Street, Velachery, Chennai-600042</p>
+        <br>
+        <p>Cosmos Gardens, Plot No. 26, Near Cafe Peter, Baner, Pune-411045</p>
+      </div>
+
+      <nav class="footer-nav">
+        <a href="#">Home</a>
+        <a href="#">Services</a>
+        <a href="#">About Us</a>
+        <a href="#">FAQ's</a>
+        <a href="#">Contact Us</a>
+      </nav>
+
+      <div class="social-icons">
+        <a href="https://www.facebook.com/p/BizMarg-Consulting-Services-Pvt-Ltd-61578658029489/" class="social-link">
+          <img src="facebook.png" class="social-icon-img">
+        </a>
+        <a href="https://www.linkedin.com/company/bizmarg-consulting-services-private-limited/posts/" class="social-link">
+          <img src="social.png" class="social-icon-img">
+        </a>
+        <a href="https://x.com/Bizmargservices" class="social-link">
+          <img src="hastag.png" class="social-icon-img">
+        </a>
+        <a href="https://www.instagram.com/bizmargofficial?igsh=dWhqM2JyZGF6eTg0" class="social-link">
+          <img src="instagram.png" class="social-icon-img">
+        </a>
+      </div>
+
+    </div>
+
+    <hr class="separator-line">
+
+    <div class="legal-section">
+      <p class="address-title">Disclaimer:</p>
+      <p>BizMarg Consulting Services Private Limited is a business consultancy firm that offers guidance, advisory, and consultation services only. Please note that we do not offer any form of financial, legal, or regulatory guarantees.</p>
+
+      <p class="address-title">Note:</p>
+      <p>Payments for services are accepted only in the name of BizMarg Consulting Services Private Limited. The payment must be made exclusively to our official Current Account via NEFT, IMPS, RTGS, or through approved digital payment gateways such as Cashfree and Razorpay. We do not accept any payments made to personal accounts or under any other name. Clients are advised to verify the account details before initiating any transactions. BizMarg is not responsible for any loss arising from payments made outside these authorized channels..</p>
+    </div>
+
+    <hr class="separator-line">
+
+    <div class="policy-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms & Conditions</a>
+      <a href="#">Refund Policy</a>
+    </div>
+
+    <div class="copyright-section">
+      <p>© 2025 Bizmarg. All rights reserved</p>
+      <p>Powered by</p>
+    </div>
+
+  </div>
+</footer>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+

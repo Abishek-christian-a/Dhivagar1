@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BizMarg - Achievement</title>
+    <style>
+        :root {
+            --text-dark: #2c3e50;
+            --dark-blue: #14324f;
+            --navbar-bg: #f9f6f1;
+            --light-green: #58d8c2;
+            --cta-start-color: #8af8c6;
+            --cta-end-color: #58d8c2;
+            --logo-text-color: #666;
+            --section-bg: #ffffff;
+            --section-shadow: rgba(0, 0, 0, 0.1);
+            --footer-bg: #001f3f;
+            --footer-text: #ffffff;
+            --form-shadow: rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 1;
+            background-image: url('Screenshot 2025-10-25 123236.png'); 
+            background-size: cover; 
+            background-attachment: fixed; 
+            background-position: center center;
+            background-color: var(--navbar-bg); 
+            background-blend-mode: luminosity; 
+        }
+        
+        .content-wrap {
+            flex-grow: 1;
+        }
+
+        .navbar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            background-color: var(--navbar-bg); 
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            position: sticky; 
+            top: 0;
+            z-index: 1000; 
+            width: 100%;
+        }
+
+        .bizmarg-logo-img {
+            width: 150px;
+            height: auto;
+            margin-bottom: 3px;
+        }
+
+        .navbar-menu { display: flex; gap: 35px; }
+        .navbar-menu a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 1.05em;
+            font-weight: 500;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+        
+        .navbar-menu a.active {
+            color: var(--light-green);
+            font-weight: 700;
+        }
+
+        .cta-button.register-now {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 50px;
+            background-image: linear-gradient(to right, var(--cta-start-color), var(--cta-end-color));
+            white-space: nowrap;
+            border: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .achievement-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 1300px;
+            margin: 60px auto;
+            padding: 50px;
+            gap: 50px;
+            background-color: var(--section-bg); 
+            border-radius: 10px;
+            box-shadow: 0 5px 20px var(--section-shadow);
+        }
+
+        .achievement-content {
+            flex: 1; 
+            max-width: 50%;
+            padding-right: 30px; 
+        }
+
+        .achievement-content h1 {
+            font-size: 2.5em; 
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.3;
+        }
+
+        .achievement-content h1 span {
+            color: var(--light-green);
+        }
+
+        .achievement-image {
+            flex: 1;
+            max-width: 50%; 
+            display: flex;
+            justify-content: center;
+        }
+
+        .achievement-image img {
+            max-width: 100%; 
+            height: auto;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .recognition-section {
+            margin: 70px auto;
+            padding: 45px 0;
+            max-width: 1200px;
+        }
+
+        .recognition-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .recognition-image img {
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .recognition-text h2 {
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        .highlight { color: #007BFF; }
+        .sub-highlight { color: #ff5100; }
+
+        .award-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+            align-items: center;
+            max-width: 1200px;
+            margin: 70px auto;
+        }
+
+        .video-thumbnail {
+            width: 500px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .bizmarg-footer {
+            background-color: var(--footer-bg); 
+            color: var(--footer-text); 
+            padding: 40px 20px;
+            width: 100%; 
+        }
+        /* ===== BACKGROUND READABILITY FIX ===== */
+
+/* Light dim layer over background image */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,0.82);
+  z-index: -1;
+}
+
+/* Make content more contrast */
+.achievement-section,
+.recognition-section,
+.award-container {
+  background: rgba(255,255,255,0.96);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* Sharper text */
+.achievement-content h1,
+.recognition-text h2,
+.award-text h2 {
+  color: #0c2c4a;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+
+/* Improve paragraph clarity */
+.recognition-text p,
+.award-text p {
+  color: #1f2f3f;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* Highlight colors more clean */
+.highlight {
+  color: #007bff !important;
+}
+
+.sub-highlight {
+  color: #ff4f00 !important;
+}
+
+/* Video clarity */
+.video-thumbnail {
+  background: #ffffff;
+  border: 4px solid rgba(0,0,0,0.05);
+}
+
+/* Navbar contrast */
+.navbar-header {
+  background: rgba(255,255,255,0.95) !important;
+}
+
+/* Footer contrast fix */
+.bizmarg-footer {
+  background: linear-gradient(135deg, #0a1f44, #071833) !important;
+}
+
+/* Button clarity */
+.watch-video-btn {
+  display: inline-block;
+  margin-top: 15px;
+  background: linear-gradient(135deg, #ff9500, #ff5100);
+  padding: 12px 18px;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 25px;
+  font-weight: bold;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+  transition: transform 0.2s;
+}
+
+.watch-video-btn:hover {
+  transform: scale(1.05);
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6); /* increased darkness */
+  z-index: -1;
+}
+/* RESET */
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+/* FOOTER BASE */
+.bizmarg-footer {
+  background: linear-gradient(135deg, #0a1f44, #0f3057);
+  color: #ffffff;
+  padding: 50px 0 25px;
+  font-family: Arial, sans-serif;
+}
+
+/* CONTAINER */
+.footer-container {
+  width: 90%;
+  max-width: 1300px;
+  margin: auto;
+}
+
+/* LOGO */
+.logo-section {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.logo-text {
+  font-size: 34px;
+  font-weight: bold;
+  color: #5dade2;
+  letter-spacing: 1px;
+}
+
+.tagline {
+  font-size: 14px;
+  opacity: 0.8;
+  margin-top: 4px;
+}
+
+/* MAIN AREA */
+.main-footer-content {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.address-column {
+  max-width: 380px;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.address-title {
+  font-weight: bold;
+  color: #89c4f4;
+}
+
+/* NAV */
+.footer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.3s ease;
+}
+
+.footer-nav a:hover {
+  color: #89c4f4;
+  transform: translateX(5px);
+}
+
+/* SOCIAL */
+.social-icons {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.social-link {
+  background: rgba(255,255,255,0.15);
+  padding: 9px;
+  border-radius: 50%;
+  transition: 0.3s;
+  display: inline-flex;
+}
+
+.social-link:hover {
+  background: #89c4f4;
+  transform: translateY(-4px);
+}
+
+.social-icon-img {
+  width: 18px;
+  height: 18px;
+}
+
+/* SEPARATOR */
+.separator-line {
+  border: none;
+  height: 1px;
+  margin: 35px 0;
+  background: rgba(255,255,255,0.2);
+}
+
+/* LEGAL */
+.legal-section {
+  font-size: 12.5px;
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+/* POLICY */
+.policy-links {
+  text-align: center;
+  margin: 15px 0;
+}
+
+.policy-links a {
+  color: #cfd8ff;
+  text-decoration: none;
+  font-size: 13px;
+  margin: 0 15px;
+}
+
+.policy-links a:hover {
+  text-decoration: underline;
+}
+
+/* COPYRIGHT */
+.copyright-section {
+  text-align: center;
+  font-size: 12px;
+  opacity: 0.8;
+  margin-top: 15px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .main-footer-content {
+    flex-direction: column;
+  }
+
+  .social-icons {
+    justify-content: flex-start;
+  }
+
+  .logo-text {
+    font-size: 26px;
+  }
+}
+
+
+    </style>
+</head>
+<body>
+
+<header class="navbar-header">
+    <div class="logo-container">
+        <img src="image copy.png" alt="BizMarg Logo" class="bizmarg-logo-img">
+    </div>
+
+    <nav class="navbar-menu">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="TESTIOMALVIDEO.html">Testimonial Video's</a>
+        <a href="Achievement.html" class="active">Achievement</a>
+    </nav>
+      
+    <a href="client-form.html" class="cta-button register-now">Register Now</a>
+</header>
+
+<div class="content-wrap">
+
+<section class="achievement-section">
+    <div class="achievement-content">
+        <h1>Recognised as <br>
+        <span>Trusted Growth partner for MSMES & Startups</span><br>
+        by The Times Of India at Times Business Awards 11th edition</h1>
+    </div>
+    <div class="achievement-image">
+        <img src="Screenshot 2025-10-25 120939.png" alt="Dr Atul Anand, I.A.S. receiving award">
+    </div>
+</section>
+
+<section class="recognition-section">
+  <div class="recognition-container">
+    <div class="recognition-image">
+      <img src="RECONGIZATION.png" alt="StartupTN Card">
+    </div>
+    <div class="recognition-text">
+      <h2>
+        Recognised as <br>
+        <span class="highlight">Trusted Growth partner for MSMEs & Startups</span><br>
+        by The Times Of India at<br>
+        <span class="sub-highlight">Times Business Awards 11th edition</span>
+      </h2>
+      <p>
+        StartupTN has built a thriving ecosystem where founders matter and growth is celebrated.
+        BizMarg brings dedicated growth support within the ecosystem, giving founders access to 
+        proven frameworks, expert guidance, and genuine partnership designed to accelerate their journey.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="award-container">
+    <div class="award-text">
+        <h2>🏆 Times Business Award</h2>
+        <p>
+            Recognised as <strong>Trusted Growth Partner for MSMEs & Startups</strong>
+            by <b>The Times of India</b> at the <b>11th Times Business Awards</b>.
+        </p>
+        <a href="https://www.linkedin.com/posts/bizmarg-consulting-services-private-limited_timesofindia-bizmarg-timesbusinessawards-activity-7378424124110524416-F24-?utm_source=share&utm_medium=member_desktop&rcm=ACoAADzXm8ABVSrjVsZLYItl4CDOr7l6K-UJCV8"
+           target="_blank" class="watch-video-btn">🎥 Watch on LinkedIn</a>
+    </div>
+    <div class="award-video">
+        <video class="video-thumbnail" controls poster="award-thumbnail.png" preload="metadata">
+            <source src="ACHIEVEMENT.mp4" type="video/mp4">
+        </video>
+    </div>
+</div>
+
+</div>
+
+<footer class="bizmarg-footer">
+  <div class="footer-container">
+
+    <div class="logo-section">
+      <h1 class="logo-text">BizMarg</h1>
+      <p class="tagline">The Growth Path for MSMEs & Startups.</p>
+    </div>
+
+    <div class="main-footer-content">
+
+      <div class="address-column">
+        <p class="address-title">Address:</p>
+        <p>63B, 1st Floor, Janakpuri 1st Street, Velachery, Chennai-600042</p>
+        <br>
+        <p>Cosmos Gardens, Plot No. 26, Near Cafe Peter, Baner, Pune-411045</p>
+      </div>
+
+      <nav class="footer-nav">
+        <a href="#">Home</a>
+        <a href="#">Services</a>
+        <a href="#">About Us</a>
+        <a href="#">FAQ's</a>
+        <a href="#">Contact Us</a>
+      </nav>
+
+      <div class="social-icons">
+        <a href="https://www.facebook.com/p/BizMarg-Consulting-Services-Pvt-Ltd-61578658029489/" class="social-link">
+          <img src="facebook.png" class="social-icon-img">
+        </a>
+        <a href="https://www.linkedin.com/company/bizmarg-consulting-services-private-limited/posts/" class="social-link">
+          <img src="social.png" class="social-icon-img">
+        </a>
+        <a href="https://x.com/Bizmargservices" class="social-link">
+          <img src="hastag.png" class="social-icon-img">
+        </a>
+        <a href="https://www.instagram.com/bizmargofficial?igsh=dWhqM2JyZGF6eTg0" class="social-link">
+          <img src="instagram.png" class="social-icon-img">
+        </a>
+      </div>
+
+    </div>
+
+    <hr class="separator-line">
+
+    <div class="legal-section">
+      <p class="address-title">Disclaimer:</p>
+      <p>BizMarg Consulting Services Private Limited is a business consultancy firm that offers guidance, advisory, and consultation services only. Please note that we do not offer any form of financial, legal, or regulatory guarantees.</p>
+
+      <p class="address-title">Note:</p>
+      <p>Payments for services are accepted only in the name of BizMarg Consulting Services Private Limited. The payment must be made exclusively to our official Current Account via NEFT, IMPS, RTGS, or through approved digital payment gateways such as Cashfree and Razorpay. We do not accept any payments made to personal accounts or under any other name. Clients are advised to verify the account details before initiating any transactions. BizMarg is not responsible for any loss arising from payments made outside these authorized channels..</p>
+    </div>
+
+    <hr class="separator-line">
+
+    <div class="policy-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms & Conditions</a>
+      <a href="#">Refund Policy</a>
+    </div>
+
+    <div class="copyright-section">
+      <p>© 2025 Bizmarg. All rights reserved</p>
+      <p>Powered by</p>
+    </div>
+
+  </div>
+</footer>
+
+</body>
+</html>
